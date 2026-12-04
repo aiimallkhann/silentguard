@@ -1,5 +1,5 @@
 import pytest
-from src.silentguard.features import extract_features
+from silentguard.features import extract_features
 
 def test_empty_string():
     result = extract_features('')
