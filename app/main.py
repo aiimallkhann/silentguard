@@ -1,14 +1,22 @@
 from contextlib import asynccontextmanager
 import os
 from pathlib import Path
+import sys
 
 from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+SRC_DIR = ROOT_DIR / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
 from silentguard import SilentGuard
 
-MODEL_PATH = Path(os.getenv("SILENTGUARD_MODEL_PATH", "artifacts/model.json"))
+MODEL_PATH = Path(
+    os.getenv("SILENTGUARD_MODEL_PATH", str(ROOT_DIR / "artifacts" / "model.json"))
+)
 
 
 class CheckRequest(BaseModel):
@@ -31,9 +39,11 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="SilentGuard API", version="0.1.0", lifespan=lifespan)
 
+
 @app.get("/", include_in_schema=False)
 def root() -> RedirectResponse:
     return RedirectResponse(url="/docs")
+
 
 @app.get("/health")
 def health() -> dict[str, object]:
