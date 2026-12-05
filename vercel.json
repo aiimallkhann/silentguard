@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","functions":{"app/main.py":{"excludeFiles":"{tests/**,scripts/**,.github/**,Dockerfile,.dockerignore,README.md,requirements-api.txt,pyproject.toml}"}}}

@@ -1,0 +1,10 @@
+/*
+!app
+!src
+!artifacts
+!requirements.txt
+!.python-version
+!vercel.json
+**/__pycache__
+**/*.pyc
+**/*.egg-info
