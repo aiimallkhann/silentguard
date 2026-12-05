@@ -1,4 +1,5 @@
 import math
+from typing import Any
 
 def sigmoid (z: float) -> float:
     if z >= 0:
@@ -54,7 +55,7 @@ class LogisticRegression:
         z = self.bias
         for idx, val in x.items():
             z += self.weights.get(idx, 0.0) * val
-            return sigmoid(z)
+        return sigmoid(z)
     def predict_proba (self, X: list[dict[int, float]]) -> list[float]:
         return [self.predict_proba_one(x) for x in X]
     def predict(self, X: list[dict[int, float]], threshold: float = 0.5) -> list[int]:
@@ -65,7 +66,7 @@ class LogisticRegression:
         return {
             'learning_rate': self.learning_rate,
             'epochs': self.epochs,
-            'l2': self,l2,
+            'l2': self.l2,
             'bias': self.bias,
             'weights': {str(idx): weight for idx, weight in sorted(self.weights.items())},
         }
