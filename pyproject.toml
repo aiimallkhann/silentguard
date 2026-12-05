@@ -1,5 +1,5 @@
 [project]
-name = "silentguard"
+name = "silentguard-ml"
 version = "0.1.0"
 description = "Zero-dependency two-gate spam and bot detection library built from scratch in Python."
 readme = "README.md"
